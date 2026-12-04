@@ -21,43 +21,43 @@
         Index<Slot>.Offset(rawValue)
     }
 
-    enum `Index.Modular Tests` {}
+    enum `Cyclic.Group+Index Tests` {}
 
-    extension `Index.Modular Tests` {
+    extension `Cyclic.Group+Index Tests` {
         @Suite
-        struct `Index Modular Tests` {
+        struct `Index Tests` {
             @Suite struct `Edge Case` {}
         }
     }
 
-    extension `Index.Modular Tests`.`Index Modular Tests` {
+    extension `Cyclic.Group+Index Tests`.`Index Tests` {
         @Suite struct `Valid modular operations` {}
 
         @Suite struct `Ring buffer integration` {}
     }
 
-    extension `Index.Modular Tests`.`Index Modular Tests`.`Valid modular operations` {
+    extension `Cyclic.Group+Index Tests`.`Index Tests`.`Valid modular operations` {
 
         @Test
         func `successor without wrap`() {
-            let next = Index<Slot>.Modular.successor(of: index(2), capacity: count(5))
+            let next = Cyclic.Group.successor(of: index(2), capacity: count(5))
             #expect(next.underlying == Ordinal(3))
         }
 
         @Test
         func `predecessor without wrap`() {
-            let previous = Index<Slot>.Modular.predecessor(of: index(3), capacity: count(5))
+            let previous = Cyclic.Group.predecessor(of: index(3), capacity: count(5))
             #expect(previous.underlying == Ordinal(2))
         }
 
         @Test
         func `positive and negative typed offsets advance`() {
-            let forward = Index<Slot>.Modular.advanced(
+            let forward = Cyclic.Group.advanced(
                 index(2),
                 by: offset(3),
                 capacity: count(10)
             )
-            let backward = Index<Slot>.Modular.advanced(
+            let backward = Cyclic.Group.advanced(
                 index(5),
                 by: offset(-2),
                 capacity: count(10)
@@ -69,7 +69,7 @@
 
         @Test
         func `logical index maps to physical index`() {
-            let physical = Index<Slot>.Modular.physical(
+            let physical = Cyclic.Group.physical(
                 forLogical: index(3),
                 head: index(2),
                 capacity: count(10)
@@ -79,12 +79,12 @@
         }
     }
 
-    extension `Index.Modular Tests`.`Index Modular Tests`.`Edge Case` {
+    extension `Cyclic.Group+Index Tests`.`Index Tests`.`Edge Case` {
 
         @Test
         func `successor and predecessor wrap`() {
-            let next = Index<Slot>.Modular.successor(of: index(4), capacity: count(5))
-            let previous = Index<Slot>.Modular.predecessor(of: index(0), capacity: count(5))
+            let next = Cyclic.Group.successor(of: index(4), capacity: count(5))
+            let previous = Cyclic.Group.predecessor(of: index(0), capacity: count(5))
 
             #expect(next.underlying == Ordinal(0))
             #expect(previous.underlying == Ordinal(4))
@@ -92,12 +92,12 @@
 
         @Test
         func `typed offsets wrap in both directions`() {
-            let forward = Index<Slot>.Modular.advanced(
+            let forward = Cyclic.Group.advanced(
                 index(3),
                 by: offset(4),
                 capacity: count(5)
             )
-            let backward = Index<Slot>.Modular.advanced(
+            let backward = Cyclic.Group.advanced(
                 index(1),
                 by: offset(-3),
                 capacity: count(5)
@@ -108,7 +108,7 @@
         }
     }
 
-    extension `Index.Modular Tests`.`Index Modular Tests`.`Ring buffer integration` {
+    extension `Cyclic.Group+Index Tests`.`Index Tests`.`Ring buffer integration` {
 
         @Test
         func `ring buffer simulation remains in its typed domain`() {
@@ -116,12 +116,12 @@
             var head = index(0)
             var tail = index(0)
 
-            tail = Index<Slot>.Modular.successor(of: tail, capacity: capacity)
-            tail = Index<Slot>.Modular.successor(of: tail, capacity: capacity)
-            tail = Index<Slot>.Modular.successor(of: tail, capacity: capacity)
-            head = Index<Slot>.Modular.successor(of: head, capacity: capacity)
-            tail = Index<Slot>.Modular.successor(of: tail, capacity: capacity)
-            tail = Index<Slot>.Modular.successor(of: tail, capacity: capacity)
+            tail = Cyclic.Group.successor(of: tail, capacity: capacity)
+            tail = Cyclic.Group.successor(of: tail, capacity: capacity)
+            tail = Cyclic.Group.successor(of: tail, capacity: capacity)
+            head = Cyclic.Group.successor(of: head, capacity: capacity)
+            tail = Cyclic.Group.successor(of: tail, capacity: capacity)
+            tail = Cyclic.Group.successor(of: tail, capacity: capacity)
 
             #expect(head.underlying == Ordinal(1))
             #expect(tail.underlying == Ordinal(1))

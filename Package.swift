@@ -13,8 +13,6 @@ let package = Package(
     ],
     products: [
         .library(name: "Cyclic", targets: ["Cyclic"]),
-
-        .library(name: "Cyclic Foundation Integration", targets: ["Cyclic Foundation Integration"]),
         .library(name: "Cyclic Test Support", targets: ["Cyclic Test Support"]),
     ],
     traits: [
@@ -67,17 +65,9 @@ let package = Package(
         ),
 
         .target(
-            name: "Cyclic Foundation Integration",
-            dependencies: [
-                .target(name: "Cyclic")
-            ],
-            path: "Sources/Cyclic Foundation Integration"
-        ),
-        .target(
             name: "Cyclic Test Support",
             dependencies: [
-                .target(name: "Cyclic"),
-                .product(name: "Ordinal", package: "ordinal"),
+                .target(name: "Cyclic")
             ],
             path: "Tests/Support"
         ),

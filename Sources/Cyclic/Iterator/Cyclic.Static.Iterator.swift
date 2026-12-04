@@ -3,11 +3,9 @@
     public import Iterator
     internal import Ordinal
 
-    public typealias CyclicScalarIteratorProtocol = Iterator.`Protocol`
+    extension Cyclic.Static {
 
-    extension Cyclic.Group.Static {
-
-        public struct Iterator: CyclicScalarIteratorProtocol, IteratorProtocol, Sendable {
+        public struct Iterator: Iterator::Iterator.`Protocol`, IteratorProtocol, Sendable {
             @usableFromInline
             var current: Ordinal
 
@@ -23,12 +21,12 @@
         }
     }
 
-    extension Cyclic.Group.Static.Iterator {
+    extension Cyclic.Static.Iterator {
         @inlinable
-        public mutating func next() -> Cyclic.Group.Static<modulus>.Element? {
+        public mutating func next() -> Cyclic.Static<modulus>.Element? {
             guard current.rawValue < bound.rawValue else { return nil }
 
-            let element = Cyclic.Group.Static<modulus>.Element(__unchecked: current)
+            let element = Cyclic.Static<modulus>.Element(__unchecked: current)
             current = Ordinal(current.rawValue + 1)
             return element
         }

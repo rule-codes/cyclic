@@ -1,6 +1,10 @@
 public import Cardinal
 public import Ordinal
 
+#if Index
+    public import Index
+#endif
+
 extension Cyclic {
 
     public enum Group {}
@@ -61,6 +65,61 @@ extension Cyclic::Cyclic.Group {
         )
     }
 }
+
+#if Index
+    extension Cyclic.Group {
+
+        @inlinable
+        public static func successor<Tag: ~Copyable & ~Escapable>(
+            of index: Index::Index<Tag>,
+            capacity: Index::Index<Tag>.Count
+        ) -> Index::Index<Tag> {
+            precondition(capacity.underlying.rawValue > 0, "Cyclic index capacity must be positive")
+            let modulus = Modulus(__unchecked: capacity)
+            let result = successor(Element(__unchecked: index), modulus: modulus)
+            return Index::Index<Tag>(_unchecked: result.residue)
+        }
+
+        @inlinable
+        public static func predecessor<Tag: ~Copyable & ~Escapable>(
+            of index: Index::Index<Tag>,
+            capacity: Index::Index<Tag>.Count
+        ) -> Index::Index<Tag> {
+            precondition(capacity.underlying.rawValue > 0, "Cyclic index capacity must be positive")
+            let modulus = Modulus(__unchecked: capacity)
+            let result = predecessor(Element(__unchecked: index), modulus: modulus)
+            return Index::Index<Tag>(_unchecked: result.residue)
+        }
+
+        @inlinable
+        public static func advanced<Tag: ~Copyable & ~Escapable>(
+            _ index: Index::Index<Tag>,
+            by offset: Index::Index<Tag>.Offset,
+            capacity: Index::Index<Tag>.Count
+        ) -> Index::Index<Tag> {
+            precondition(capacity.underlying.rawValue > 0, "Cyclic index capacity must be positive")
+            let modulus = Modulus(__unchecked: capacity)
+            let result = advanced(Element(__unchecked: index), by: offset, modulus: modulus)
+            return Index::Index<Tag>(_unchecked: result.residue)
+        }
+
+        @inlinable
+        public static func physical<Tag: ~Copyable & ~Escapable>(
+            forLogical logicalIndex: Index::Index<Tag>,
+            head: Index::Index<Tag>,
+            capacity: Index::Index<Tag>.Count
+        ) -> Index::Index<Tag> {
+            precondition(capacity.underlying.rawValue > 0, "Cyclic index capacity must be positive")
+            let modulus = Modulus(__unchecked: capacity)
+            let result = add(
+                Element(__unchecked: head),
+                Element(__unchecked: logicalIndex),
+                modulus: modulus
+            )
+            return Index::Index<Tag>(_unchecked: result.residue)
+        }
+    }
+#endif
 
 @usableFromInline
 func __cyclicAdd(_ lhs: UInt, _ rhs: UInt, modulus: UInt) -> UInt {

@@ -2,24 +2,18 @@
     public import Cardinal
     public import Iterator
 
-    public typealias CyclicGroupIterator<let modulus: Int> =
-        Cyclic.Group.Static<modulus>.Iterator
-
-    public typealias CyclicMaterializingIterator<let modulus: Int> =
-        Iterator.Materializing<CyclicGroupIterator<modulus>>
-
-    extension Cyclic.Group.Static: Iterable {
+    extension Cyclic.Static: Iterable {
 
         @_implements(Iterable,Iterator)
-        public typealias IterableIterator = CyclicMaterializingIterator<modulus>
+        public typealias IterableIterator = Iterator::Iterator.Materializing<Self.Iterator>
 
         @inlinable
         @_lifetime(borrow self)
         @_implements(Iterable,makeIterator())
         public borrowing func iterableMakeIterator()
-            -> CyclicMaterializingIterator<modulus>
+            -> Iterator::Iterator.Materializing<Self.Iterator>
         {
-            CyclicMaterializingIterator<modulus>(CyclicGroupIterator<modulus>())
+            Iterator::Iterator.Materializing<Self.Iterator>(Self.Iterator())
         }
 
         @inlinable
@@ -28,13 +22,13 @@
         }
     }
 
-    extension Cyclic.Group.Static: Swift::Sequence {
+    extension Cyclic.Static: Swift::Sequence {
 
         @inlinable
         public var underestimatedCount: Int { Self.modulus }
     }
 
-    extension Cyclic.Group.Static {
+    extension Cyclic.Static {
 
         @inlinable
         public static var count: Cardinal {

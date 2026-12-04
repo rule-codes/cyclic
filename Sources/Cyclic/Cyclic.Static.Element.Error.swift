@@ -1,6 +1,6 @@
 public import Ordinal
 
-extension Cyclic::Cyclic.Group.Static.Element {
+extension Cyclic::Cyclic.Static.Element {
 
     public enum Error: Swift::Error, Hashable, Sendable {
 

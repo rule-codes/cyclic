@@ -1,4 +1,4 @@
-extension Cyclic::Cyclic.Group {
+extension Cyclic {
 
     public struct Static<let modulus: Int>: Sendable {
 
