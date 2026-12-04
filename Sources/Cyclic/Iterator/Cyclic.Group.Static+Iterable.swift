@@ -2,7 +2,7 @@
     public import Cardinal
     public import Iterator
 
-    extension Cyclic.Static: Iterable {
+    extension Cyclic.Group.Static: Iterable {
 
         @_implements(Iterable,Iterator)
         public typealias IterableIterator = Iterator::Iterator.Materializing<Self.Iterator>
@@ -22,13 +22,13 @@
         }
     }
 
-    extension Cyclic.Static: Swift::Sequence {
+    extension Cyclic.Group.Static: Swift::Sequence {
 
         @inlinable
         public var underestimatedCount: Int { Self.modulus }
     }
 
-    extension Cyclic.Static {
+    extension Cyclic.Group.Static {
 
         @inlinable
         public static var count: Cardinal {
@@ -36,4 +36,8 @@
             Cardinal(UInt(modulus))
         }
     }
+
+    @available(*, deprecated, message: "rewrite: Iterator.Materializing<Cyclic.Group.Static<$0>.Iterator>")
+    public typealias CyclicMaterializingIterator<let modulus: Int> =
+        Iterator::Iterator.Materializing<Cyclic.Group.Static<modulus>.Iterator>
 #endif

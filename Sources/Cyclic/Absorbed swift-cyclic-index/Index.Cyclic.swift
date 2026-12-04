@@ -7,7 +7,7 @@
 
         public typealias Cyclic<let N: Int> = Tagged::Tagged<
             Tag,
-            Cyclic::Cyclic.Static<N>.Element
+            Cyclic::Cyclic.Group.Static<N>.Element
         >
     }
 #endif

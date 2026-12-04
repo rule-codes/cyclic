@@ -3,6 +3,7 @@ public import Ordinal
 
 #if Index
     public import Index
+    public import Tagged
 #endif
 
 extension Cyclic {
@@ -135,3 +136,47 @@ func __cyclicSubtract(_ lhs: UInt, _ rhs: UInt, modulus: UInt) -> UInt {
     let rhs = rhs % modulus
     return lhs >= rhs ? lhs - rhs : modulus - (rhs - lhs)
 }
+
+#if Index
+    extension Tagged::Tagged
+    where Underlying == Ordinal::Ordinal, Tag: ~Copyable & ~Escapable {
+
+        @available(*, deprecated, renamed: "Cyclic.Group")
+        public enum Modular {
+
+            @inlinable
+            public static func successor(
+                of index: Index::Index<Tag>,
+                capacity: Index::Index<Tag>.Count
+            ) -> Index::Index<Tag> {
+                Cyclic::Cyclic.Group.successor(of: index, capacity: capacity)
+            }
+
+            @inlinable
+            public static func predecessor(
+                of index: Index::Index<Tag>,
+                capacity: Index::Index<Tag>.Count
+            ) -> Index::Index<Tag> {
+                Cyclic::Cyclic.Group.predecessor(of: index, capacity: capacity)
+            }
+
+            @inlinable
+            public static func advanced(
+                _ index: Index::Index<Tag>,
+                by offset: Index::Index<Tag>.Offset,
+                capacity: Index::Index<Tag>.Count
+            ) -> Index::Index<Tag> {
+                Cyclic::Cyclic.Group.advanced(index, by: offset, capacity: capacity)
+            }
+
+            @inlinable
+            public static func physical(
+                forLogical logicalIndex: Index::Index<Tag>,
+                head: Index::Index<Tag>,
+                capacity: Index::Index<Tag>.Count
+            ) -> Index::Index<Tag> {
+                Cyclic::Cyclic.Group.physical(forLogical: logicalIndex, head: head, capacity: capacity)
+            }
+        }
+    }
+#endif

@@ -46,14 +46,14 @@
 
         @Test
         func `ordinal at modulus throws`() {
-            #expect(throws: Cyclic.Static<5>.Element.Error.outOfBounds(5)) {
+            #expect(throws: Cyclic.Group.Static<5>.Element.Error.outOfBounds(5)) {
                 _ = try Index<Slot>.Cyclic<5>(Ordinal(5))
             }
         }
 
         @Test
         func `ordinal beyond modulus throws`() {
-            #expect(throws: Cyclic.Static<5>.Element.Error.outOfBounds(100)) {
+            #expect(throws: Cyclic.Group.Static<5>.Element.Error.outOfBounds(100)) {
                 _ = try Index<Slot>.Cyclic<5>(Ordinal(100))
             }
         }

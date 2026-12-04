@@ -1,7 +1,7 @@
 public import Cardinal
 public import Ordinal
 
-extension Cyclic::Cyclic.Static {
+extension Cyclic::Cyclic.Group.Static {
 
     public struct Element: Hashable, Comparable, Sendable {
 
@@ -30,20 +30,20 @@ extension Cyclic::Cyclic.Static {
     }
 }
 
-extension Cyclic::Cyclic.Static.Element {
+extension Cyclic::Cyclic.Group.Static.Element {
 
     @inlinable
     public static var order: Cardinal::Cardinal {
         precondition(
             modulus > 0,
-            "Cyclic group order must be positive; Cyclic.Static<\(modulus)> has no elements"
+            "Cyclic group order must be positive; Cyclic.Group.Static<\(modulus)> has no elements"
         )
 
         return Cardinal::Cardinal(UInt(modulus))
     }
 }
 
-extension Cyclic::Cyclic.Static.Element {
+extension Cyclic::Cyclic.Group.Static.Element {
 
     @inlinable
     public static func == (lhs: Self, rhs: Self) -> Bool {
@@ -51,7 +51,7 @@ extension Cyclic::Cyclic.Static.Element {
     }
 }
 
-extension Cyclic::Cyclic.Static.Element {
+extension Cyclic::Cyclic.Group.Static.Element {
 
     @inlinable
     public static func < (lhs: Self, rhs: Self) -> Bool {
@@ -74,7 +74,7 @@ extension Cyclic::Cyclic.Static.Element {
     }
 }
 
-extension Cyclic::Cyclic.Static.Element {
+extension Cyclic::Cyclic.Group.Static.Element {
 
     @inlinable
     public func hash(into hasher: inout Hasher) {
@@ -82,14 +82,14 @@ extension Cyclic::Cyclic.Static.Element {
     }
 }
 
-extension Cyclic::Cyclic.Static.Element: Swift::CustomStringConvertible {
+extension Cyclic::Cyclic.Group.Static.Element: Swift::CustomStringConvertible {
 
     public var description: String {
-        "Cyclic.Static<\(modulus)>.Element(\(position))"
+        "Cyclic.Group.Static<\(modulus)>.Element(\(position))"
     }
 }
 
-extension Cyclic::Cyclic.Static.Element {
+extension Cyclic::Cyclic.Group.Static.Element {
 
     @inlinable
     public static var zero: Self { Self(__unchecked: .zero) }
@@ -100,7 +100,7 @@ extension Cyclic::Cyclic.Static.Element {
     }
 }
 
-extension Cyclic::Cyclic.Static.Element {
+extension Cyclic::Cyclic.Group.Static.Element {
 
     @inlinable
     public static func + (lhs: Self, rhs: Self) -> Self {
@@ -134,7 +134,7 @@ extension Cyclic::Cyclic.Static.Element {
     }
 }
 
-extension Cyclic::Cyclic.Static.Element {
+extension Cyclic::Cyclic.Group.Static.Element {
 
     @inlinable
     public var inverse: Self {
