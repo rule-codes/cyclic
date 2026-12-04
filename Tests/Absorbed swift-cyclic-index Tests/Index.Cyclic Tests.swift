@@ -5,8 +5,6 @@
     import Tagged
     import Testing
 
-    @testable import Cyclic
-
     private enum Slot {}
     private enum OtherSlot {}
 

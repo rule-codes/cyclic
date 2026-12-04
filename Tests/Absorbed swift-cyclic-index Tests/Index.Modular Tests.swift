@@ -7,8 +7,6 @@
     import Tagged
     import Testing
 
-    @testable import Cyclic
-
     private enum Slot {}
 
     private func index(_ rawValue: UInt) -> Index<Slot> {
