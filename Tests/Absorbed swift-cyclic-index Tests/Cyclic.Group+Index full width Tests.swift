@@ -60,7 +60,7 @@
             func `minimum signed offset retains its magnitude`() {
                 let result = Cyclic.Group.advanced(
                     Index<Domain>(Ordinal(UInt.max)),
-                    by: Index<Domain>.Offset(Int.min),
+                    by: Index<Domain>.Offset(exactly: Int.min),
                     capacity: Index<Domain>.Count(Cardinal(UInt.max))
                 )
                 #expect(

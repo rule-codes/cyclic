@@ -18,7 +18,7 @@
     }
 
     private func offset(_ rawValue: Int) -> Index<Slot>.Offset {
-        Index<Slot>.Offset(rawValue)
+        Index<Slot>.Offset(exactly: rawValue)
     }
 
     enum `Cyclic.Group+Index Tests` {}
