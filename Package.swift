@@ -21,7 +21,7 @@ let package = Package(
         .trait(name: "Iterator", description: "Iterator integration"),
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/diagnostic", branch: "main"),
+        .package(url: "https://github.com/rule-codes/compiler", branch: "main"),
         .package(url: "https://github.com/rule-codes/index", branch: "main"),
         .package(url: "https://github.com/rule-codes/difference", branch: "main"),
         .package(url: "https://github.com/rule-codes/sequence", branch: "main"),
@@ -47,7 +47,7 @@ let package = Package(
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Tagged", package: "tagged"),
                 .target(name: "Cyclic", condition: .when(traits: ["Index"])),
-                .product(name: "Diagnostic Test Support", package: "diagnostic"),
+                .product(name: "Compiler Test Support", package: "compiler"),
             ],
             path: "Tests/Absorbed swift-cyclic-index Tests",
             resources: [.copy("Fixtures")]
