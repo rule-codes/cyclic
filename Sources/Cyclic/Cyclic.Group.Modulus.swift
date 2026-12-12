@@ -38,6 +38,11 @@ extension Cyclic::Cyclic.Group.Modulus {
 extension Cyclic::Cyclic.Group.Modulus: Swift::CustomStringConvertible {
 
     public var description: String {
-        "Cyclic.Group.Modulus(\(value))"
+        var text = String()
+        text.reserveCapacity(48)
+        text += "Cyclic.Group.Modulus("
+        text += value.description
+        text += ")"
+        return text
     }
 }

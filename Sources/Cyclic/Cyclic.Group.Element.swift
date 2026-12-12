@@ -56,6 +56,11 @@ extension Cyclic::Cyclic.Group.Element {
 extension Cyclic::Cyclic.Group.Element: Swift::CustomStringConvertible {
 
     public var description: String {
-        "Cyclic.Group.Element(\(residue))"
+        var text = String()
+        text.reserveCapacity(48)
+        text += "Cyclic.Group.Element("
+        text += residue.description
+        text += ")"
+        return text
     }
 }
