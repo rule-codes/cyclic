@@ -38,20 +38,6 @@ let package = Package(
         ),
     ],
     targets: [
-        .testTarget(
-            name: "Absorbed swift-cyclic-index Tests",
-            dependencies: [
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Difference", package: "difference"),
-                .product(name: "Index", package: "index"),
-                .product(name: "Ordinal", package: "ordinal"),
-                .product(name: "Tagged", package: "tagged"),
-                .target(name: "Cyclic", condition: .when(traits: ["Index"])),
-                .product(name: "Compiler Test Support", package: "compiler"),
-            ],
-            path: "Tests/Absorbed swift-cyclic-index Tests",
-            resources: [.copy("Fixtures")]
-        ),
         .target(
             name: "Cyclic",
             dependencies: [
@@ -79,31 +65,16 @@ let package = Package(
                 .target(name: "Cyclic"),
                 .target(name: "Cyclic Test Support"),
                 .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Ordinal", package: "ordinal"),
-            ],
-            path: "Tests/Cyclic Tests"
-        ),
-        .testTarget(
-            name: "Cyclic Tagged Tests",
-            dependencies: [
-                .target(name: "Cyclic"),
-                .target(name: "Cyclic Test Support"),
-                .product(name: "Ordinal", package: "ordinal"),
-                .product(name: "Tagged", package: "tagged"),
-            ],
-            path: "Tests/Cyclic Tagged Tests"
-        ),
-        .testTarget(
-            name: "Cyclic Iterator Tests",
-            dependencies: [
-                .target(name: "Cyclic"),
-                .target(name: "Cyclic Test Support"),
-                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Difference", package: "difference"),
+                .product(name: "Index", package: "index"),
                 .product(name: "Iterator", package: "iterator"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Sequence", package: "sequence"),
+                .product(name: "Tagged", package: "tagged"),
+                .product(name: "Compiler Test Support", package: "compiler"),
             ],
-            path: "Tests/Cyclic Iterator Tests"
+            path: "Tests/Cyclic Tests",
+            resources: [.copy("Fixtures")]
         ),
     ],
     swiftLanguageModes: [.v6]

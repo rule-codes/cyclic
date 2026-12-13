@@ -138,45 +138,24 @@ func __cyclicSubtract(_ lhs: UInt, _ rhs: UInt, modulus: UInt) -> UInt {
 }
 
 #if Index
-    extension Tagged::Tagged
-    where Underlying == Ordinal::Ordinal, Tag: ~Copyable & ~Escapable {
+    extension Cyclic.Group {
 
-        @available(*, deprecated, renamed: "Cyclic.Group")
-        public enum Modular {
+        @inlinable
+        public static func advanced<Tag: ~Copyable & ~Escapable>(
+            _ element: Element,
+            by offset: Index::Index<Tag>.Offset,
+            modulus: Modulus
+        ) -> Element {
+            precondition(modulus.value.rawValue > 0, "Cyclic index capacity must be positive")
+            let difference = offset.underlying
+            let distance = difference.magnitude.value.rawValue % modulus.value.rawValue
+            let displacement = Element(
+                __unchecked: Ordinal::Ordinal(distance)
+            )
 
-            @inlinable
-            public static func successor(
-                of index: Index::Index<Tag>,
-                capacity: Index::Index<Tag>.Count
-            ) -> Index::Index<Tag> {
-                Cyclic::Cyclic.Group.successor(of: index, capacity: capacity)
-            }
-
-            @inlinable
-            public static func predecessor(
-                of index: Index::Index<Tag>,
-                capacity: Index::Index<Tag>.Count
-            ) -> Index::Index<Tag> {
-                Cyclic::Cyclic.Group.predecessor(of: index, capacity: capacity)
-            }
-
-            @inlinable
-            public static func advanced(
-                _ index: Index::Index<Tag>,
-                by offset: Index::Index<Tag>.Offset,
-                capacity: Index::Index<Tag>.Count
-            ) -> Index::Index<Tag> {
-                Cyclic::Cyclic.Group.advanced(index, by: offset, capacity: capacity)
-            }
-
-            @inlinable
-            public static func physical(
-                forLogical logicalIndex: Index::Index<Tag>,
-                head: Index::Index<Tag>,
-                capacity: Index::Index<Tag>.Count
-            ) -> Index::Index<Tag> {
-                Cyclic::Cyclic.Group.physical(forLogical: logicalIndex, head: head, capacity: capacity)
-            }
+            return difference.polarity == .negative
+                ? subtract(element, displacement, modulus: modulus)
+                : add(element, displacement, modulus: modulus)
         }
     }
 #endif

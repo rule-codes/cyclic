@@ -183,7 +183,7 @@ extension `Cyclic.Group Tests`.`Static cyclic elements preserve their order thro
     @Test
     func `full width invalid positions survive typed error construction`() {
         let position = Ordinal(UInt.max)
-        do {
+        do throws(Cyclic.Group.Static<5>.Element.Error) {
             _ = try Cyclic.Group.Static<5>.Element(position)
             Issue.record("An out of bounds position was accepted")
         } catch {

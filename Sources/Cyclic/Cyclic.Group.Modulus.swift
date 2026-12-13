@@ -46,3 +46,22 @@ extension Cyclic::Cyclic.Group.Modulus: Swift::CustomStringConvertible {
         return text
     }
 }
+
+#if Index
+    extension Cyclic.Group.Modulus {
+
+        @inlinable
+        public init<Tag: ~Copyable & ~Escapable>(
+            _ count: Index::Index<Tag>.Count
+        ) throws(Self.Error) {
+            try self.init(count.underlying)
+        }
+
+        @inlinable
+        public init<Tag: ~Copyable & ~Escapable>(
+            __unchecked count: Index::Index<Tag>.Count
+        ) {
+            self.init(__unchecked: count.underlying)
+        }
+    }
+#endif

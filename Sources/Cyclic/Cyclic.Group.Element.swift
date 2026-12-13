@@ -64,3 +64,15 @@ extension Cyclic::Cyclic.Group.Element: Swift::CustomStringConvertible {
         return text
     }
 }
+
+#if Index
+    extension Cyclic.Group.Element {
+
+        @inlinable
+        public init<Tag: ~Copyable & ~Escapable>(
+            __unchecked index: Index::Index<Tag>
+        ) {
+            self.init(__unchecked: index.underlying)
+        }
+    }
+#endif

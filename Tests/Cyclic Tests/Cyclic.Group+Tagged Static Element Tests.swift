@@ -8,10 +8,12 @@
 
     private enum Slot {}
 
-    @Suite
-    struct Cyclic_Tagged_Tests {}
+    extension `Cyclic.Group Tests` {
+        @Suite
+        struct `Tagged static elements keep the cyclic order and bounds` {}
+    }
 
-    extension Cyclic_Tagged_Tests {
+    extension `Cyclic.Group Tests`.`Tagged static elements keep the cyclic order and bounds` {
 
         @Test
         func `init from Element`() {
@@ -104,24 +106,25 @@
         }
     }
 
-    extension Cyclic_Tagged_Tests {
+    extension `Cyclic.Group Tests`.`Tagged static elements keep the cyclic order and bounds` {
 
         @Test
         func `init from Ordinal throws out of bounds`() {
             #expect(
                 throws: Cyclic::Cyclic.Group.Static<5>.Element.Error.outOfBounds(5)
             ) {
+                let position: Ordinal::Ordinal = 5
                 _ = try Tagged::Tagged<
                     Slot,
                     Cyclic::Cyclic.Group.Static<5>.Element
-                >(Ordinal::Ordinal(UInt(5)))
+                >(position)
             }
         }
     }
 
     private struct OwnedSlot: ~Copyable {}
 
-    extension Cyclic_Tagged_Tests {
+    extension `Cyclic.Group Tests`.`Tagged static elements keep the cyclic order and bounds` {
         @Test func `singleton group with noncopyable tag preserves identity`() throws {
             typealias Value = Tagged<OwnedSlot, Cyclic.Group.Static<1>.Element>
             let zero = try Value(Ordinal(UInt(0)))

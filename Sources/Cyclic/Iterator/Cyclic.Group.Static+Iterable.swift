@@ -36,8 +36,4 @@
             Cardinal(UInt(modulus))
         }
     }
-
-    @available(*, deprecated, message: "rewrite: Iterator.Materializing<Cyclic.Group.Static<$0>.Iterator>")
-    public typealias CyclicMaterializingIterator<let modulus: Int> =
-        Iterator::Iterator.Materializing<Cyclic.Group.Static<modulus>.Iterator>
 #endif

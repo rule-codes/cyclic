@@ -31,11 +31,4 @@
             return element
         }
     }
-
-    @available(*, deprecated, message: "rewrite: Cyclic.Group.Static<$0>.Iterator")
-    public typealias CyclicGroupIterator<let modulus: Int> =
-        Cyclic.Group.Static<modulus>.Iterator
-
-    @available(*, deprecated, message: "rewrite: Iterator.`Protocol`")
-    public typealias CyclicScalarIteratorProtocol = Iterator::Iterator.`Protocol`
 #endif
