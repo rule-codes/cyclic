@@ -85,28 +85,28 @@
                 }
             }
 
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `successor requires positive capacity`() async {
                 await #expect(processExitsWith: .failure) {
                     _ = Cyclic.Group.successor(of: Index<Domain>.zero, capacity: .zero)
                 }
             }
 
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `predecessor requires positive capacity`() async {
                 await #expect(processExitsWith: .failure) {
                     _ = Cyclic.Group.predecessor(of: Index<Domain>.zero, capacity: .zero)
                 }
             }
 
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `advancement requires positive capacity`() async {
                 await #expect(processExitsWith: .failure) {
                     _ = Cyclic.Group.advanced(Index<Domain>.zero, by: .zero, capacity: .zero)
                 }
             }
 
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `physical indexing requires positive capacity`() async {
                 await #expect(processExitsWith: .failure) {
                     _ = Cyclic.Group.physical(forLogical: Index<Domain>.zero, head: .zero, capacity: .zero)

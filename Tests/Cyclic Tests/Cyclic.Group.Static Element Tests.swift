@@ -207,14 +207,14 @@ extension `Cyclic.Group Tests`.`Static cyclic elements preserve their order thro
         #expect(diff.position == 4)
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Zero-order wrapping construction traps before modulo`() async {
         await #expect(processExitsWith: .failure) {
             _ = Cyclic.Group.Static<0>.Element(wrapping: Ordinal(3))
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Zero-order addition traps on the order guard, not modulo by zero`() async {
         await #expect(processExitsWith: .failure) {
             let zero = Cyclic.Group.Static<0>.Element.zero
@@ -222,7 +222,7 @@ extension `Cyclic.Group Tests`.`Static cyclic elements preserve their order thro
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Zero-order subtraction traps on the order guard, not modulo by zero`() async {
         await #expect(processExitsWith: .failure) {
             let zero = Cyclic.Group.Static<0>.Element.zero
@@ -230,7 +230,7 @@ extension `Cyclic.Group Tests`.`Static cyclic elements preserve their order thro
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Zero-order order access traps`() async {
         await #expect(processExitsWith: .failure) {
             _ = Cyclic.Group.Static<0>.Element.order
