@@ -22,6 +22,12 @@ extension `Cyclic.Group Tests`.`Static cyclic elements preserve their order thro
 {
 
     @Test
+    func `Description names the modulus and the position`() {
+        let element = Cyclic.Group.Static<5>.Element(__unchecked: Ordinal(2))
+        #expect(element.description == "Cyclic.Group.Static<5>.Element(\(Ordinal(2).description))")
+    }
+
+    @Test
     func `Checked static cyclic construction preserves positions within the order`() throws(Cyclic
         .Group.Static<5>.Element.Error)
     {

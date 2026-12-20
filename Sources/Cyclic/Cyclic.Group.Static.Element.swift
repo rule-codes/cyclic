@@ -85,7 +85,14 @@ extension Cyclic::Cyclic.Group.Static.Element {
 extension Cyclic::Cyclic.Group.Static.Element: Swift::CustomStringConvertible {
 
     public var description: String {
-        "Cyclic.Group.Static<\(modulus)>.Element(\(position))"
+        var text = String()
+        text.reserveCapacity(64)
+        text += "Cyclic.Group.Static<"
+        text += modulus.description
+        text += ">.Element("
+        text += position.description
+        text += ")"
+        return text
     }
 }
 
