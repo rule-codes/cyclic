@@ -23,7 +23,7 @@ extension Cyclic::Cyclic.Group.Static {
 
         @inlinable
         public init(wrapping position: Ordinal::Ordinal) {
-            precondition(modulus > 0, "Cyclic group modulus must be positive")
+            precondition(modulus > 0)
             self.position = Ordinal::Ordinal(position.rawValue % Self.order.rawValue)
         }
 
@@ -34,10 +34,7 @@ extension Cyclic::Cyclic.Group.Static.Element {
 
     @inlinable
     public static var order: Cardinal::Cardinal {
-        precondition(
-            modulus > 0,
-            "Cyclic group order must be positive; Cyclic.Group.Static<\(modulus)> has no elements"
-        )
+        precondition(modulus > 0)
 
         return Cardinal::Cardinal(UInt(modulus))
     }
@@ -56,21 +53,6 @@ extension Cyclic::Cyclic.Group.Static.Element {
     @inlinable
     public static func < (lhs: Self, rhs: Self) -> Bool {
         lhs.position < rhs.position
-    }
-
-    @inlinable
-    public static func <= (lhs: Self, rhs: Self) -> Bool {
-        lhs.position <= rhs.position
-    }
-
-    @inlinable
-    public static func > (lhs: Self, rhs: Self) -> Bool {
-        lhs.position > rhs.position
-    }
-
-    @inlinable
-    public static func >= (lhs: Self, rhs: Self) -> Bool {
-        lhs.position >= rhs.position
     }
 }
 

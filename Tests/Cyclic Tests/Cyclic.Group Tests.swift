@@ -45,6 +45,20 @@ extension `Cyclic.Group Tests`.`Dynamic cyclic groups normalize residues under a
     }
 
     @Test
+    func `Elements order by residue and one follows zero`() {
+        #expect(Cyclic.Group.Element.zero < Cyclic.Group.Element.one)
+        #expect(Cyclic.Group.Element.one.residue == Ordinal(1))
+    }
+
+    @Test
+    func `Descriptions name the type and its value`() throws(Cyclic.Group.Modulus.Error) {
+        let modulus = try Cyclic.Group.Modulus(Cardinal(5))
+        let element = Cyclic.Group.Element(Ordinal(2), modulus: modulus)
+        #expect(element.description == "Cyclic.Group.Element(\(Ordinal(2).description))")
+        #expect(modulus.description == "Cyclic.Group.Modulus(\(Cardinal(5).description))")
+    }
+
+    @Test
     func `Element and Modulus are intrinsically hashable`() throws(Cyclic.Group.Modulus.Error) {
         let modulus = try Cyclic.Group.Modulus(Cardinal(5))
         let elements: Set = [

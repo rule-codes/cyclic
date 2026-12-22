@@ -67,6 +67,7 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Difference", package: "difference"),
                 .product(name: "Index", package: "index"),
+                .product(name: "Iterator", package: "iterator"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Compiler Test Support", package: "compiler"),

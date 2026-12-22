@@ -5,12 +5,6 @@
     extension Tagged::Tagged where Tag: ~Copyable & ~Escapable {
 
         @inlinable
-        public init<let N: Int>(_ element: Cyclic::Cyclic.Group.Static<N>.Element)
-        where Underlying == Cyclic::Cyclic.Group.Static<N>.Element {
-            self.init(_unchecked: element)
-        }
-
-        @inlinable
         public init<let N: Int>(
             _ position: Ordinal::Ordinal
         ) throws(Cyclic::Cyclic.Group.Static<N>.Element.Error)

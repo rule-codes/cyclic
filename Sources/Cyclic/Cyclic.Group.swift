@@ -75,7 +75,7 @@ extension Cyclic::Cyclic.Group {
             of index: Index::Index<Tag>,
             capacity: Index::Index<Tag>.Count
         ) -> Index::Index<Tag> {
-            precondition(capacity.underlying.rawValue > 0, "Cyclic index capacity must be positive")
+            precondition(capacity.underlying.rawValue > 0)
             let modulus = Modulus(__unchecked: capacity)
             let result = successor(Element(__unchecked: index), modulus: modulus)
             return Index::Index<Tag>(_unchecked: result.residue)
@@ -86,7 +86,7 @@ extension Cyclic::Cyclic.Group {
             of index: Index::Index<Tag>,
             capacity: Index::Index<Tag>.Count
         ) -> Index::Index<Tag> {
-            precondition(capacity.underlying.rawValue > 0, "Cyclic index capacity must be positive")
+            precondition(capacity.underlying.rawValue > 0)
             let modulus = Modulus(__unchecked: capacity)
             let result = predecessor(Element(__unchecked: index), modulus: modulus)
             return Index::Index<Tag>(_unchecked: result.residue)
@@ -98,7 +98,7 @@ extension Cyclic::Cyclic.Group {
             by offset: Index::Index<Tag>.Offset,
             capacity: Index::Index<Tag>.Count
         ) -> Index::Index<Tag> {
-            precondition(capacity.underlying.rawValue > 0, "Cyclic index capacity must be positive")
+            precondition(capacity.underlying.rawValue > 0)
             let modulus = Modulus(__unchecked: capacity)
             let result = advanced(Element(__unchecked: index), by: offset, modulus: modulus)
             return Index::Index<Tag>(_unchecked: result.residue)
@@ -110,7 +110,7 @@ extension Cyclic::Cyclic.Group {
             head: Index::Index<Tag>,
             capacity: Index::Index<Tag>.Count
         ) -> Index::Index<Tag> {
-            precondition(capacity.underlying.rawValue > 0, "Cyclic index capacity must be positive")
+            precondition(capacity.underlying.rawValue > 0)
             let modulus = Modulus(__unchecked: capacity)
             let result = add(
                 Element(__unchecked: head),
@@ -146,7 +146,7 @@ func __cyclicSubtract(_ lhs: UInt, _ rhs: UInt, modulus: UInt) -> UInt {
             by offset: Index::Index<Tag>.Offset,
             modulus: Modulus
         ) -> Element {
-            precondition(modulus.value.rawValue > 0, "Cyclic index capacity must be positive")
+            precondition(modulus.value.rawValue > 0)
             let difference = offset.underlying
             let distance = difference.magnitude.value.rawValue % modulus.value.rawValue
             let displacement = Element(
