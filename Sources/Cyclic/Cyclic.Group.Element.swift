@@ -9,7 +9,9 @@ extension Cyclic::Cyclic.Group {
 
         @inlinable
         public init(_ residue: Ordinal::Ordinal, modulus: Modulus) {
-            self.residue = Ordinal::Ordinal(residue.rawValue % modulus.value.rawValue)
+            self.residue = Ordinal::Ordinal(
+                __cyclicReduce(residue.rawValue, modulus: modulus.value.rawValue)
+            )
         }
 
         @inlinable

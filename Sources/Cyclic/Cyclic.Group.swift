@@ -57,7 +57,7 @@ extension Cyclic::Cyclic.Group {
 
     @inlinable
     public static func inverse(_ element: Element, modulus: Modulus) -> Element {
-        let residue = element.residue.rawValue % modulus.value.rawValue
+        let residue = __cyclicReduce(element.residue.rawValue, modulus: modulus.value.rawValue)
         if residue == 0 { return Element(__unchecked: .zero) }
         return Element(
             __unchecked: Ordinal::Ordinal(
@@ -122,18 +122,23 @@ extension Cyclic::Cyclic.Group {
     }
 #endif
 
-@usableFromInline
+@inlinable
+func __cyclicReduce(_ value: UInt, modulus: UInt) -> UInt {
+    value < modulus ? value : value % modulus
+}
+
+@inlinable
 func __cyclicAdd(_ lhs: UInt, _ rhs: UInt, modulus: UInt) -> UInt {
-    let lhs = lhs % modulus
-    let rhs = rhs % modulus
+    let lhs = __cyclicReduce(lhs, modulus: modulus)
+    let rhs = __cyclicReduce(rhs, modulus: modulus)
     let remaining = modulus - lhs
     return rhs >= remaining ? rhs - remaining : lhs + rhs
 }
 
-@usableFromInline
+@inlinable
 func __cyclicSubtract(_ lhs: UInt, _ rhs: UInt, modulus: UInt) -> UInt {
-    let lhs = lhs % modulus
-    let rhs = rhs % modulus
+    let lhs = __cyclicReduce(lhs, modulus: modulus)
+    let rhs = __cyclicReduce(rhs, modulus: modulus)
     return lhs >= rhs ? lhs - rhs : modulus - (rhs - lhs)
 }
 
@@ -148,7 +153,10 @@ func __cyclicSubtract(_ lhs: UInt, _ rhs: UInt, modulus: UInt) -> UInt {
         ) -> Element {
             precondition(modulus.value.rawValue > 0)
             let difference = offset.underlying
-            let distance = difference.magnitude.value.rawValue % modulus.value.rawValue
+            let distance = __cyclicReduce(
+                difference.magnitude.value.rawValue,
+                modulus: modulus.value.rawValue
+            )
             let displacement = Element(
                 __unchecked: Ordinal::Ordinal(distance)
             )
