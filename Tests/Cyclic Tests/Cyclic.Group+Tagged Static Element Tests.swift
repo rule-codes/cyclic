@@ -39,12 +39,12 @@
         }
 
         @Test
-        func `init wrapping reduces position`() {
+        func `init wrapping reduces position`() throws(Cyclic::Cyclic.Group.Static<5>.Element.Error) {
             let tagged:
                 Tagged::Tagged<
                     Slot,
                     Cyclic::Cyclic.Group.Static<5>.Element
-                > = .init(wrapping: Ordinal::Ordinal(UInt(7)))
+                > = try .init(wrapping: Ordinal::Ordinal(UInt(7)))
             #expect(tagged.underlying.position.rawValue == 2)
         }
 
@@ -128,7 +128,7 @@
         @Test func `singleton group with noncopyable tag preserves identity`() throws {
             typealias Value = Tagged<OwnedSlot, Cyclic.Group.Static<1>.Element>
             let zero = try Value(Ordinal(UInt(0)))
-            let wrapped = Value(wrapping: Ordinal(UInt.max))
+            let wrapped = try Value(wrapping: Ordinal(UInt.max))
             #expect((zero + wrapped).underlying.position.rawValue == 0)
             #expect((zero - wrapped).underlying.position.rawValue == 0)
             #expect(zero.inverse().underlying.position.rawValue == 0)

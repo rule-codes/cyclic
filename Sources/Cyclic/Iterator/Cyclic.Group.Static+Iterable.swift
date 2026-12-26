@@ -25,15 +25,12 @@
     extension Cyclic.Group.Static: Swift::Sequence {
 
         @inlinable
-        public var underestimatedCount: Int { Self.modulus }
+        public var underestimatedCount: Int { Swift::max(0, Self.modulus) }
     }
 
     extension Cyclic.Group.Static {
 
         @inlinable
-        public static var count: Cardinal {
-
-            Cardinal(UInt(modulus))
-        }
+        public static var count: Cardinal { Element.order }
     }
 #endif

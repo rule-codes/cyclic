@@ -39,8 +39,8 @@
         }
 
         @Test
-        func `wrapping construction preserves the typed boundary`() {
-            let index = Index<Slot>.Cyclic<5>(wrapping: Ordinal(8))
+        func `wrapping construction preserves the typed boundary`() throws(Cyclic.Group.Static<5>.Element.Error) {
+            let index = try Index<Slot>.Cyclic<5>(wrapping: Ordinal(8))
             #expect(index.underlying.position == Ordinal(3))
         }
 

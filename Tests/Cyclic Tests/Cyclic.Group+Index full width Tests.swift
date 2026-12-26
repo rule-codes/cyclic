@@ -14,8 +14,8 @@
     extension `Cyclic.Group+Index full width Tests` {
         @Suite struct `Modular indices preserve full width offsets` {
             @Test(arguments: [UInt(1), 2, 3, 5, 97, UInt(Int.max) + 1, UInt.max])
-            func `signed offsets agree with an exact integer oracle`(capacity: UInt) {
-                let count = Index<Domain>.Count(Cardinal(capacity))
+            func `signed offsets agree with an exact integer oracle`(capacity: UInt) throws(Cyclic.Group.Modulus.Error) {
+                let modulus = try modulus(capacity)
                 let magnitudes: [UInt] = [
                     0, 1, 2, UInt(Int.max), UInt(Int.max) + 1, UInt.max - 1, UInt.max,
                 ]
@@ -31,7 +31,7 @@
                             let result = Cyclic.Group.advanced(
                                 index,
                                 by: offset,
-                                capacity: count
+                                modulus: modulus
                             )
                             let signed = negative ? -Int128(magnitude) : Int128(magnitude)
 
@@ -46,22 +46,22 @@
             }
 
             @Test
-            func `count conversion cannot reverse a positive offset`() {
+            func `count conversion cannot reverse a positive offset`() throws(Cyclic.Group.Modulus.Error) {
                 let count = Index<Domain>.Count(Cardinal(UInt.max))
-                let result = Cyclic.Group.advanced(
+                let result = try Cyclic.Group.advanced(
                     Index<Domain>(Ordinal(2)),
                     by: Index<Domain>.Offset(count),
-                    capacity: Index<Domain>.Count(Cardinal(5))
+                    modulus: modulus(5)
                 )
                 #expect(result.underlying == Ordinal(2))
             }
 
             @Test
-            func `minimum signed offset retains its magnitude`() {
-                let result = Cyclic.Group.advanced(
+            func `minimum signed offset retains its magnitude`() throws(Cyclic.Group.Modulus.Error) {
+                let result = try Cyclic.Group.advanced(
                     Index<Domain>(Ordinal(UInt.max)),
                     by: Index<Domain>.Offset(exactly: Int.min),
-                    capacity: Index<Domain>.Count(Cardinal(UInt.max))
+                    modulus: modulus(UInt.max)
                 )
                 #expect(
                     result.underlying.rawValue == reduced(Int128(UInt.max) + Int128(Int.min), UInt.max)
@@ -69,11 +69,11 @@
             }
 
             @Test
-            func `physical indexing avoids overflow before reduction`() {
-                let result = Cyclic.Group.physical(
+            func `physical indexing avoids overflow before reduction`() throws(Cyclic.Group.Modulus.Error) {
+                let result = try Cyclic.Group.physical(
                     forLogical: Index<Domain>(Ordinal(UInt.max - 1)),
                     head: Index<Domain>(Ordinal(UInt.max - 1)),
-                    capacity: Index<Domain>.Count(Cardinal(UInt.max))
+                    modulus: modulus(UInt.max)
                 )
                 #expect(result.underlying.rawValue == UInt.max - 2)
             }
@@ -81,38 +81,16 @@
             @Test
             func `checked typed modulus rejects zero`() {
                 #expect(throws: Cyclic.Group.Modulus.Error.zeroModulus) {
-                    try Cyclic.Group.Modulus(Index<Domain>.Count(Cardinal(UInt.zero)))
-                }
-            }
-
-            @Test(.timeLimit(.minutes(1)))
-            func `successor requires positive capacity`() async {
-                await #expect(processExitsWith: .failure) {
-                    _ = Cyclic.Group.successor(of: Index<Domain>.zero, capacity: .zero)
-                }
-            }
-
-            @Test(.timeLimit(.minutes(1)))
-            func `predecessor requires positive capacity`() async {
-                await #expect(processExitsWith: .failure) {
-                    _ = Cyclic.Group.predecessor(of: Index<Domain>.zero, capacity: .zero)
-                }
-            }
-
-            @Test(.timeLimit(.minutes(1)))
-            func `advancement requires positive capacity`() async {
-                await #expect(processExitsWith: .failure) {
-                    _ = Cyclic.Group.advanced(Index<Domain>.zero, by: .zero, capacity: .zero)
-                }
-            }
-
-            @Test(.timeLimit(.minutes(1)))
-            func `physical indexing requires positive capacity`() async {
-                await #expect(processExitsWith: .failure) {
-                    _ = Cyclic.Group.physical(forLogical: Index<Domain>.zero, head: .zero, capacity: .zero)
+                    try modulus(0)
                 }
             }
         }
+    }
+
+    private func modulus(
+        _ value: UInt
+    ) throws(Cyclic.Group.Modulus.Error) -> Index<Domain>.Modulus {
+        try Index<Domain>.Count(Cardinal(value)).map(Cyclic.Group.Modulus.init)
     }
 
     private func reduced(_ value: Int128, _ capacity: UInt) -> UInt {

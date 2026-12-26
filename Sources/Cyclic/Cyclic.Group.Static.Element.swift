@@ -22,9 +22,10 @@ extension Cyclic::Cyclic.Group.Static {
         }
 
         @inlinable
-        public init(wrapping position: Ordinal::Ordinal) {
-            precondition(modulus > 0)
-            self.position = Ordinal::Ordinal(position.rawValue % Self.order.rawValue)
+        public init(wrapping position: Ordinal::Ordinal) throws(Self.Error) {
+            let order = Self.order.rawValue
+            guard order > 0 else { throw .invalidModulus }
+            self.position = Ordinal::Ordinal(position.rawValue % order)
         }
 
     }
@@ -34,9 +35,7 @@ extension Cyclic::Cyclic.Group.Static.Element {
 
     @inlinable
     public static var order: Cardinal::Cardinal {
-        precondition(modulus > 0)
-
-        return Cardinal::Cardinal(UInt(modulus))
+        Cardinal::Cardinal(UInt(clamping: modulus))
     }
 }
 
@@ -103,7 +102,6 @@ extension Cyclic::Cyclic.Group.Static.Element {
 
     @inlinable
     public static func - (lhs: Self, rhs: Self) -> Self {
-
         let reduced = __cyclicSubtract(
             lhs.position.rawValue,
             rhs.position.rawValue,
@@ -127,8 +125,9 @@ extension Cyclic::Cyclic.Group.Static.Element {
 
     @inlinable
     public var inverse: Self {
-        let residue = position.rawValue % Self.order.rawValue
+        let order = Self.order.rawValue
+        let residue = __cyclicReduce(position.rawValue, modulus: order)
         if residue == 0 { return Self(__unchecked: .zero) }
-        return Self(__unchecked: Ordinal::Ordinal(Self.order.rawValue - residue))
+        return Self(__unchecked: Ordinal::Ordinal(order &- residue))
     }
 }

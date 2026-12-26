@@ -3,6 +3,10 @@
     import Iterator
     import Testing
 
+    private typealias Negative = Cyclic.Group.Static<
+        -5
+    >
+
     enum `Iterator Tests` {}
 
     extension `Iterator Tests` {
@@ -43,12 +47,22 @@
         }
 
         @Test
-        func `element positions are zero through four in order`() {
+        func `element positions are zero through four in order`() throws(Cyclic.Group.Static<5>.Element.Error) {
             let elements: [Cyclic.Group.Static<5>.Element] = Array(Cyclic.Group.Static<5>())
-            let expected: [Cyclic.Group.Static<5>.Element] = (0..<5).map {
-                Cyclic.Group.Static<5>.Element(wrapping: Ordinal(UInt($0)))
+            let expected: [Cyclic.Group.Static<5>.Element] = try (0..<5).map {
+                position throws(Cyclic.Group.Static<5>.Element.Error) in
+                try Cyclic.Group.Static<5>.Element(wrapping: Ordinal(UInt(position)))
             }
             #expect(elements == expected)
+        }
+
+        @Test
+        func `a modulus below one iterates nothing`() {
+            #expect(Array(Cyclic.Group.Static<0>()).isEmpty)
+            #expect(Array(Negative()).isEmpty)
+            #expect(Negative.count == Cardinal(UInt(0)))
+            #expect(Negative().underestimatedCount == 0)
+            #expect(Cyclic.Group.Static<5>().underestimatedCount == 5)
         }
     }
 #endif

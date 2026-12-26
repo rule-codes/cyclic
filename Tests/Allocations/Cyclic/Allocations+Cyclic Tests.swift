@@ -14,67 +14,67 @@
 
     extension Allocations {
         @Test
-        func `Cyclic Group Element init modulus by hand`() {
+        func `Cyclic Group Element init modulus by hand`() throws(Cyclic.Group.Modulus.Error) {
             let residue = Ordinal(UInt(7))
-            let modulus = Cyclic.Group.Modulus(__unchecked: Cardinal(UInt(5)))
+            let modulus = try Cyclic.Group.Modulus(Cardinal(UInt(5)))
             Self.record("Cyclic.Group.Element.init(_:modulus:)", expected: 0) {
                 Benchmark.consume(Cyclic.Group.Element(residue, modulus: modulus))
             }
         }
 
         @Test
-        func `Cyclic Group successor by hand`() {
+        func `Cyclic Group successor by hand`() throws(Cyclic.Group.Modulus.Error) {
             let element = Cyclic.Group.Element(__unchecked: Ordinal(UInt(4)))
-            let modulus = Cyclic.Group.Modulus(__unchecked: Cardinal(UInt(5)))
+            let modulus = try Cyclic.Group.Modulus(Cardinal(UInt(5)))
             Self.record("Cyclic.Group.successor(_:modulus:)", expected: 0) {
                 Benchmark.consume(Cyclic.Group.successor(element, modulus: modulus))
             }
         }
 
         @Test
-        func `Cyclic Group predecessor by hand`() {
+        func `Cyclic Group predecessor by hand`() throws(Cyclic.Group.Modulus.Error) {
             let element = Cyclic.Group.Element(__unchecked: Ordinal(UInt(0)))
-            let modulus = Cyclic.Group.Modulus(__unchecked: Cardinal(UInt(5)))
+            let modulus = try Cyclic.Group.Modulus(Cardinal(UInt(5)))
             Self.record("Cyclic.Group.predecessor(_:modulus:)", expected: 0) {
                 Benchmark.consume(Cyclic.Group.predecessor(element, modulus: modulus))
             }
         }
 
         @Test
-        func `Cyclic Group add by hand`() {
+        func `Cyclic Group add by hand`() throws(Cyclic.Group.Modulus.Error) {
             let lhs = Cyclic.Group.Element(__unchecked: Ordinal(UInt(3)))
             let rhs = Cyclic.Group.Element(__unchecked: Ordinal(UInt(4)))
-            let modulus = Cyclic.Group.Modulus(__unchecked: Cardinal(UInt(5)))
+            let modulus = try Cyclic.Group.Modulus(Cardinal(UInt(5)))
             Self.record("Cyclic.Group.add(_:_:modulus:)", expected: 0) {
                 Benchmark.consume(Cyclic.Group.add(lhs, rhs, modulus: modulus))
             }
         }
 
         @Test
-        func `Cyclic Group subtract by hand`() {
+        func `Cyclic Group subtract by hand`() throws(Cyclic.Group.Modulus.Error) {
             let lhs = Cyclic.Group.Element(__unchecked: Ordinal(UInt(1)))
             let rhs = Cyclic.Group.Element(__unchecked: Ordinal(UInt(3)))
-            let modulus = Cyclic.Group.Modulus(__unchecked: Cardinal(UInt(5)))
+            let modulus = try Cyclic.Group.Modulus(Cardinal(UInt(5)))
             Self.record("Cyclic.Group.subtract(_:_:modulus:)", expected: 0) {
                 Benchmark.consume(Cyclic.Group.subtract(lhs, rhs, modulus: modulus))
             }
         }
 
         @Test
-        func `Cyclic Group inverse by hand`() {
+        func `Cyclic Group inverse by hand`() throws(Cyclic.Group.Modulus.Error) {
             let element = Cyclic.Group.Element(__unchecked: Ordinal(UInt(2)))
-            let modulus = Cyclic.Group.Modulus(__unchecked: Cardinal(UInt(5)))
+            let modulus = try Cyclic.Group.Modulus(Cardinal(UInt(5)))
             Self.record("Cyclic.Group.inverse(_:modulus:)", expected: 0) {
                 Benchmark.consume(Cyclic.Group.inverse(element, modulus: modulus))
             }
         }
 
         @Test
-        func `Cyclic Group advanced by offset and modulus by hand`() {
+        func `Cyclic Group advanced by offset and modulus by hand`() throws(Cyclic.Group.Modulus.Error) {
             let element = Cyclic.Group.Element(__unchecked: Ordinal(UInt(2)))
             let offset = Index<Slot>.Offset(exactly: -3)
-            let modulus = Cyclic.Group.Modulus(__unchecked: Cardinal(UInt(5)))
-            Self.record("Cyclic.Group.advanced(_:by:modulus:)", expected: 0) {
+            let modulus = try Cyclic.Group.Modulus(Cardinal(UInt(5)))
+            Self.record("Cyclic.Group.advanced(_: Element, by: Index::Index<Tag>.Offset, modulus: Modulus)", expected: 0) {
                 Benchmark.consume(Cyclic.Group.advanced(element, by: offset, modulus: modulus))
             }
         }
@@ -90,56 +90,40 @@
         }
 
         @Test
-        func `Cyclic Group Modulus init from Index Count by hand`() {
-            let count = Index<Slot>.Count(Cardinal(UInt(5)))
-            Self.record("Cyclic.Group.Modulus.init(_: Index::Index<Tag>.Count)", expected: 0) {
-                do throws(Cyclic.Group.Modulus.Error) { Benchmark.consume(try Cyclic.Group.Modulus(count)) } catch { Benchmark.consume(error) }
-            }
-        }
-
-        @Test
-        func `Cyclic Group Modulus init unchecked from Index Count by hand`() {
-            let count = Index<Slot>.Count(Cardinal(UInt(5)))
-            Self.record("Cyclic.Group.Modulus.init(__unchecked: Index::Index<Tag>.Count)", expected: 0) {
-                Benchmark.consume(Cyclic.Group.Modulus(__unchecked: count))
-            }
-        }
-
-        @Test
-        func `Cyclic Group successor of index by hand`() {
+        func `Cyclic Group successor of index by hand`() throws(Cyclic.Group.Modulus.Error) {
             let index: Index<Slot> = 4
-            let capacity = Index<Slot>.Count(Cardinal(UInt(5)))
-            Self.record("Cyclic.Group.successor(of:capacity:)", expected: 0) {
-                Benchmark.consume(Cyclic.Group.successor(of: index, capacity: capacity))
+            let modulus = try Index<Slot>.Count(Cardinal(UInt(5))).map(Cyclic.Group.Modulus.init)
+            Self.record("Cyclic.Group.successor(of:modulus:)", expected: 0) {
+                Benchmark.consume(Cyclic.Group.successor(of: index, modulus: modulus))
             }
         }
 
         @Test
-        func `Cyclic Group predecessor of index by hand`() {
+        func `Cyclic Group predecessor of index by hand`() throws(Cyclic.Group.Modulus.Error) {
             let index: Index<Slot> = 0
-            let capacity = Index<Slot>.Count(Cardinal(UInt(5)))
-            Self.record("Cyclic.Group.predecessor(of:capacity:)", expected: 0) {
-                Benchmark.consume(Cyclic.Group.predecessor(of: index, capacity: capacity))
+            let modulus = try Index<Slot>.Count(Cardinal(UInt(5))).map(Cyclic.Group.Modulus.init)
+            Self.record("Cyclic.Group.predecessor(of:modulus:)", expected: 0) {
+                Benchmark.consume(Cyclic.Group.predecessor(of: index, modulus: modulus))
             }
         }
 
         @Test
-        func `Cyclic Group advanced index by capacity by hand`() {
+        func `Cyclic Group advanced index by hand`() throws(Cyclic.Group.Modulus.Error) {
             let index: Index<Slot> = 2
             let offset = Index<Slot>.Offset(exactly: 7)
-            let capacity = Index<Slot>.Count(Cardinal(UInt(5)))
-            Self.record("Cyclic.Group.advanced(_:by:capacity:)", expected: 0) {
-                Benchmark.consume(Cyclic.Group.advanced(index, by: offset, capacity: capacity))
+            let modulus = try Index<Slot>.Count(Cardinal(UInt(5))).map(Cyclic.Group.Modulus.init)
+            Self.record("Cyclic.Group.advanced(_: Index::Index<Tag>, by: Index::Index<Tag>.Offset, modulus: Index::Index<Tag>.Modulus)", expected: 0) {
+                Benchmark.consume(Cyclic.Group.advanced(index, by: offset, modulus: modulus))
             }
         }
 
         @Test
-        func `Cyclic Group physical by hand`() {
+        func `Cyclic Group physical by hand`() throws(Cyclic.Group.Modulus.Error) {
             let logical: Index<Slot> = 3
             let head: Index<Slot> = 4
-            let capacity = Index<Slot>.Count(Cardinal(UInt(5)))
-            Self.record("Cyclic.Group.physical(forLogical:head:capacity:)", expected: 0) {
-                Benchmark.consume(Cyclic.Group.physical(forLogical: logical, head: head, capacity: capacity))
+            let modulus = try Index<Slot>.Count(Cardinal(UInt(5))).map(Cyclic.Group.Modulus.init)
+            Self.record("Cyclic.Group.physical(forLogical:head:modulus:)", expected: 0) {
+                Benchmark.consume(Cyclic.Group.physical(forLogical: logical, head: head, modulus: modulus))
             }
         }
     }
@@ -170,7 +154,7 @@
         func `Cyclic Group Static Element init wrapping by hand`() {
             let position = Ordinal(UInt(13))
             Self.record("Cyclic.Group.Static.Element.init(wrapping:)", expected: 0) {
-                Benchmark.consume(Five.Element(wrapping: position))
+                do throws(Five.Element.Error) { Benchmark.consume(try Five.Element(wrapping: position)) } catch { Benchmark.consume(error) }
             }
         }
 
@@ -344,7 +328,7 @@
         @Test
         func `Tagged init wrapping by hand`() {
             let position = Ordinal(UInt(12))
-            Self.record("Tagged.init(wrapping:)", expected: 0) { Benchmark.consume(Slotted(wrapping: position)) }
+            Self.record("Tagged.init(wrapping:)", expected: 0) { do throws(Five.Element.Error) { Benchmark.consume(try Slotted(wrapping: position)) } catch { Benchmark.consume(error) } }
         }
 
         @Test

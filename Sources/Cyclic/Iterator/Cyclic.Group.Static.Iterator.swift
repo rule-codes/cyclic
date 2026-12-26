@@ -15,8 +15,7 @@
             @inlinable
             package init() {
                 self.current = Ordinal(0)
-
-                self.bound = Cardinal(UInt(modulus))
+                self.bound = Element.order
             }
         }
     }

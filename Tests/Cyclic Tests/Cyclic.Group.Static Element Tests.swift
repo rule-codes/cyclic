@@ -5,6 +5,10 @@ import Testing
 
 @testable import Cyclic
 
+private typealias Negative = Cyclic.Group.Static<
+    -5
+>
+
 extension `Cyclic.Group Tests` {
     @Suite
     struct `Static cyclic elements preserve their order through construction and arithmetic` {
@@ -213,38 +217,37 @@ extension `Cyclic.Group Tests`.`Static cyclic elements preserve their order thro
         #expect(diff.position == 4)
     }
 
-    @Test(.timeLimit(.minutes(1)))
-    func `Zero-order wrapping construction traps before modulo`() async {
-        await #expect(processExitsWith: .failure) {
-            _ = Cyclic.Group.Static<0>.Element(wrapping: Ordinal(3))
+    @Test
+    func `Wrapping into a group without elements throws`() {
+        #expect(throws: Cyclic.Group.Static<0>.Element.Error.invalidModulus) {
+            _ = try Cyclic.Group.Static<0>.Element(wrapping: Ordinal(3))
         }
-    }
-
-    @Test(.timeLimit(.minutes(1)))
-    func `Zero-order addition traps on the order guard, not modulo by zero`() async {
-        await #expect(processExitsWith: .failure) {
-            let zero = Cyclic.Group.Static<0>.Element.zero
-            _ = zero + zero
-        }
-    }
-
-    @Test(.timeLimit(.minutes(1)))
-    func `Zero-order subtraction traps on the order guard, not modulo by zero`() async {
-        await #expect(processExitsWith: .failure) {
-            let zero = Cyclic.Group.Static<0>.Element.zero
-            _ = zero - zero
-        }
-    }
-
-    @Test(.timeLimit(.minutes(1)))
-    func `Zero-order order access traps`() async {
-        await #expect(processExitsWith: .failure) {
-            _ = Cyclic.Group.Static<0>.Element.order
+        #expect(throws: Negative.Element.Error.invalidModulus) {
+            _ = try Negative.Element(wrapping: Ordinal(3))
         }
     }
 
     @Test
-    func `Order one arithmetic never touches the guard`() {
+    func `A modulus below one has no elements`() {
+        #expect(Cyclic.Group.Static<0>.Element.order == 0)
+        #expect(Negative.Element.order == 0)
+        #expect(Cyclic.Group.Static<5>.Element.order == 5)
+    }
+
+    @Test
+    func `Zero stays zero under arithmetic when the modulus is below one`() {
+        let zero = Cyclic.Group.Static<0>.Element.zero
+        #expect(zero + zero == zero)
+        #expect(zero - zero == zero)
+        #expect(zero.inverse == zero)
+        let negative = Negative.Element.zero
+        #expect(negative + negative == negative)
+        #expect(negative - negative == negative)
+        #expect(negative.inverse == negative)
+    }
+
+    @Test
+    func `Order one arithmetic keeps zero`() {
         let zero = Cyclic.Group.Static<1>.Element.zero
         #expect((zero + zero).position == 0)
         #expect((zero - zero).position == 0)

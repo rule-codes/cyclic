@@ -11,11 +11,6 @@ extension Cyclic::Cyclic.Group {
             guard value.rawValue > 0 else { throw .zeroModulus }
             self.value = value
         }
-
-        @inlinable
-        public init(__unchecked value: Cardinal::Cardinal) {
-            self.value = value
-        }
     }
 }
 
@@ -46,22 +41,3 @@ extension Cyclic::Cyclic.Group.Modulus: Swift::CustomStringConvertible {
         return text
     }
 }
-
-#if Index
-    extension Cyclic.Group.Modulus {
-
-        @inlinable
-        public init<Tag: ~Copyable & ~Escapable>(
-            _ count: Index::Index<Tag>.Count
-        ) throws(Self.Error) {
-            try self.init(count.underlying)
-        }
-
-        @inlinable
-        public init<Tag: ~Copyable & ~Escapable>(
-            __unchecked count: Index::Index<Tag>.Count
-        ) {
-            self.init(__unchecked: count.underlying)
-        }
-    }
-#endif

@@ -61,7 +61,7 @@ extension Cyclic::Cyclic.Group {
         if residue == 0 { return Element(__unchecked: .zero) }
         return Element(
             __unchecked: Ordinal::Ordinal(
-                modulus.value.rawValue - residue
+                modulus.value.rawValue &- residue
             )
         )
     }
@@ -73,22 +73,18 @@ extension Cyclic::Cyclic.Group {
         @inlinable
         public static func successor<Tag: ~Copyable & ~Escapable>(
             of index: Index::Index<Tag>,
-            capacity: Index::Index<Tag>.Count
+            modulus: Index::Index<Tag>.Modulus
         ) -> Index::Index<Tag> {
-            precondition(capacity.underlying.rawValue > 0)
-            let modulus = Modulus(__unchecked: capacity)
-            let result = successor(Element(__unchecked: index), modulus: modulus)
+            let result = successor(Element(__unchecked: index), modulus: modulus.underlying)
             return Index::Index<Tag>(_unchecked: result.residue)
         }
 
         @inlinable
         public static func predecessor<Tag: ~Copyable & ~Escapable>(
             of index: Index::Index<Tag>,
-            capacity: Index::Index<Tag>.Count
+            modulus: Index::Index<Tag>.Modulus
         ) -> Index::Index<Tag> {
-            precondition(capacity.underlying.rawValue > 0)
-            let modulus = Modulus(__unchecked: capacity)
-            let result = predecessor(Element(__unchecked: index), modulus: modulus)
+            let result = predecessor(Element(__unchecked: index), modulus: modulus.underlying)
             return Index::Index<Tag>(_unchecked: result.residue)
         }
 
@@ -96,11 +92,9 @@ extension Cyclic::Cyclic.Group {
         public static func advanced<Tag: ~Copyable & ~Escapable>(
             _ index: Index::Index<Tag>,
             by offset: Index::Index<Tag>.Offset,
-            capacity: Index::Index<Tag>.Count
+            modulus: Index::Index<Tag>.Modulus
         ) -> Index::Index<Tag> {
-            precondition(capacity.underlying.rawValue > 0)
-            let modulus = Modulus(__unchecked: capacity)
-            let result = advanced(Element(__unchecked: index), by: offset, modulus: modulus)
+            let result = advanced(Element(__unchecked: index), by: offset, modulus: modulus.underlying)
             return Index::Index<Tag>(_unchecked: result.residue)
         }
 
@@ -108,14 +102,12 @@ extension Cyclic::Cyclic.Group {
         public static func physical<Tag: ~Copyable & ~Escapable>(
             forLogical logicalIndex: Index::Index<Tag>,
             head: Index::Index<Tag>,
-            capacity: Index::Index<Tag>.Count
+            modulus: Index::Index<Tag>.Modulus
         ) -> Index::Index<Tag> {
-            precondition(capacity.underlying.rawValue > 0)
-            let modulus = Modulus(__unchecked: capacity)
             let result = add(
                 Element(__unchecked: head),
                 Element(__unchecked: logicalIndex),
-                modulus: modulus
+                modulus: modulus.underlying
             )
             return Index::Index<Tag>(_unchecked: result.residue)
         }
@@ -124,22 +116,22 @@ extension Cyclic::Cyclic.Group {
 
 @inlinable
 func __cyclicReduce(_ value: UInt, modulus: UInt) -> UInt {
-    value < modulus ? value : value % modulus
+    value < modulus || modulus == 0 ? value : value % modulus
 }
 
 @inlinable
 func __cyclicAdd(_ lhs: UInt, _ rhs: UInt, modulus: UInt) -> UInt {
     let lhs = __cyclicReduce(lhs, modulus: modulus)
     let rhs = __cyclicReduce(rhs, modulus: modulus)
-    let remaining = modulus - lhs
-    return rhs >= remaining ? rhs - remaining : lhs + rhs
+    let remaining = modulus &- lhs
+    return rhs >= remaining ? rhs &- remaining : lhs + rhs
 }
 
 @inlinable
 func __cyclicSubtract(_ lhs: UInt, _ rhs: UInt, modulus: UInt) -> UInt {
     let lhs = __cyclicReduce(lhs, modulus: modulus)
     let rhs = __cyclicReduce(rhs, modulus: modulus)
-    return lhs >= rhs ? lhs - rhs : modulus - (rhs - lhs)
+    return lhs >= rhs ? lhs &- rhs : modulus &- (rhs &- lhs)
 }
 
 #if Index
@@ -151,7 +143,6 @@ func __cyclicSubtract(_ lhs: UInt, _ rhs: UInt, modulus: UInt) -> UInt {
             by offset: Index::Index<Tag>.Offset,
             modulus: Modulus
         ) -> Element {
-            precondition(modulus.value.rawValue > 0)
             let difference = offset.underlying
             let distance = __cyclicReduce(
                 difference.magnitude.value.rawValue,

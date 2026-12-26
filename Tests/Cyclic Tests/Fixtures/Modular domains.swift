@@ -21,5 +21,5 @@ struct Second: ~Copyable, ~Escapable {}
 
 let position = Index<First>(Ordinal(2))
 let offset = Index<OffsetDomain>.Offset(-1)
-let capacity = Index<CapacityDomain>.Count(Cardinal(5))
-let result = Cyclic.Group.advanced(position, by: offset, capacity: capacity)
+let capacity = try Index<CapacityDomain>.Count(Cardinal(5)).map(Cyclic.Group.Modulus.init)
+let result = Cyclic.Group.advanced(position, by: offset, modulus: capacity)

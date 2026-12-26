@@ -9,5 +9,7 @@
             Tag,
             Cyclic::Cyclic.Group.Static<N>.Element
         >
+
+        public typealias Modulus = Tagged::Tagged<Tag, Cyclic::Cyclic.Group.Modulus>
     }
 #endif

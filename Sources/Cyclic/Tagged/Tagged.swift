@@ -13,10 +13,12 @@
         }
 
         @inlinable
-        public init<let N: Int>(wrapping position: Ordinal::Ordinal)
+        public init<let N: Int>(
+            wrapping position: Ordinal::Ordinal
+        ) throws(Cyclic::Cyclic.Group.Static<N>.Element.Error)
         where Underlying == Cyclic::Cyclic.Group.Static<N>.Element {
             self.init(
-                _unchecked: Cyclic::Cyclic.Group.Static<N>.Element(wrapping: position)
+                _unchecked: try Cyclic::Cyclic.Group.Static<N>.Element(wrapping: position)
             )
         }
     }
