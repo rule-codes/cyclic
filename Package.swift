@@ -41,10 +41,10 @@ let package = Package(
         .target(
             name: "Cyclic",
             dependencies: [
-                .product(name: "Difference", package: "difference"),
-                .product(name: "Index", package: "index"),
-                .product(name: "Sequence", package: "sequence"),
-                .product(name: "Iterator", package: "iterator"),
+                .product(name: "Difference", package: "difference", condition: .when(traits: ["Index"])),
+                .product(name: "Index", package: "index", condition: .when(traits: ["Index"])),
+                .product(name: "Sequence", package: "sequence", condition: .when(traits: ["Iterator"])),
+                .product(name: "Iterator", package: "iterator", condition: .when(traits: ["Iterator"])),
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Ordinal", package: "ordinal"),
@@ -67,10 +67,10 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Difference", package: "difference"),
                 .product(name: "Index", package: "index"),
-                .product(name: "Iterator", package: "iterator"),
+                .product(name: "Iterator", package: "iterator", condition: .when(traits: ["Iterator"])),
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Tagged", package: "tagged"),
-                .product(name: "Compiler Test Support", package: "compiler"),
+                .product(name: "Compiler Test Support", package: "compiler", condition: .when(traits: ["Index"])),
             ],
             path: "Tests/Cyclic Tests",
             resources: [.copy("Fixtures")]
