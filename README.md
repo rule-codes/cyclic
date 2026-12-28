@@ -46,3 +46,4 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Cyclic.Group.Static.IterableIterator` (typealias)
 - `Cyclic.Group.Static.Iterator` (struct)
 - `Tagged.Cyclic` (typealias)
+- `Tagged.Modulus` (typealias)
