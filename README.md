@@ -4,13 +4,17 @@ Use this package when positions wrap around: ring-buffer heads and tails, rotati
 
 Class: atom.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
 - `.package(url: "https://github.com/rule-codes/cyclic", branch: "main")`
 - `.product(name: "Cyclic", package: "cyclic")`
 - `.product(name: "Cyclic Test Support", package: "cyclic")`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
