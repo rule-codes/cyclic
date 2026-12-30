@@ -1,7 +1,7 @@
 [
   {
     "place": "Sources/Cyclic/Cyclic.Group.swift __cyclicAdd arithmetic",
-    "digest": "96b625020e8bc67d-1ceae50f56c7e796",
+    "digest": "96b625020e8bc67d-cecb705979bf13eb",
     "claim": "safe",
     "reason": "The sum stands only in the branch where rhs < remaining, and remaining is modulus - lhs on the line above, so lhs + rhs < modulus. __cyclicReduce makes lhs smaller than modulus; for modulus 0 remaining wraps to 2^64 - lhs, and the sum still fits. Written with + and not &+, because &+ made addition in Cyclic.Group.Static 58% slower (0.69 ns to 1.10 ns, median of five).",
     "writer": 9275
