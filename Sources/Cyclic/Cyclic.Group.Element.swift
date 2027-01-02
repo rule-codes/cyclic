@@ -28,7 +28,7 @@ extension Cyclic::Cyclic.Group.Element {
     public static var zero: Self { Self(__unchecked: .zero) }
 
     @inlinable
-    public static var one: Self { Self(__unchecked: Ordinal::Ordinal(1 as UInt)) }
+    public static var one: Self { Self(__unchecked: Ordinal::Ordinal(1)) }
 }
 
 extension Cyclic::Cyclic.Group.Element {

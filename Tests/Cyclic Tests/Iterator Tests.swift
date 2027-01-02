@@ -34,7 +34,7 @@
         @Test
         func `count equals the modulus`() {
             let count: Cardinal = Cyclic.Group.Static<5>.count
-            #expect(count == Cardinal(UInt(5)))
+            #expect(count == Cardinal(5))
         }
 
         @Test
@@ -60,7 +60,7 @@
         func `a modulus below one iterates nothing`() {
             #expect(Array(Cyclic.Group.Static<0>()).isEmpty)
             #expect(Array(Negative()).isEmpty)
-            #expect(Negative.count == Cardinal(UInt(0)))
+            #expect(Negative.count == Cardinal.zero)
             #expect(Negative().underestimatedCount == 0)
             #expect(Cyclic.Group.Static<5>().underestimatedCount == 5)
         }

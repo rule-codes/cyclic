@@ -47,9 +47,9 @@
 
             @Test
             func `count conversion cannot reverse a positive offset`() throws(Cyclic.Group.Modulus.Error) {
-                let count = Index<Domain>.Count(Cardinal(UInt.max))
+                let count = Index<Domain>.Count(Cardinal.max)
                 let result = try Cyclic.Group.advanced(
-                    Index<Domain>(Ordinal(2)),
+                    Index<Domain>(2),
                     by: Index<Domain>.Offset(count),
                     modulus: modulus(5)
                 )
@@ -59,7 +59,7 @@
             @Test
             func `minimum signed offset retains its magnitude`() throws(Cyclic.Group.Modulus.Error) {
                 let result = try Cyclic.Group.advanced(
-                    Index<Domain>(Ordinal(UInt.max)),
+                    Index<Domain>(Ordinal.max),
                     by: Index<Domain>.Offset(exactly: Int.min),
                     modulus: modulus(UInt.max)
                 )

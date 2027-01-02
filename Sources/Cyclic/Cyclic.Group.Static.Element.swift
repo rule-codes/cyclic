@@ -84,7 +84,7 @@ extension Cyclic::Cyclic.Group.Static.Element {
 
     @inlinable
     public static var one: Self {
-        Self(__unchecked: modulus > 1 ? Ordinal::Ordinal(1 as UInt) : .zero)
+        Self(__unchecked: modulus > 1 ? Ordinal::Ordinal(1) : .zero)
     }
 }
 
